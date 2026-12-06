@@ -1,0 +1,2 @@
+# /etc/cron.d/backup - nightly backup of /etc at 02:30, keep 14 archives
+30 2 * * * root /usr/local/bin/backup.sh /etc /var/backups/etc 14 >> /var/log/backup.log 2>&1

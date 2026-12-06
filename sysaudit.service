@@ -1,0 +1,13 @@
+[Unit]
+Description=Run sysaudit health report
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/sysaudit.sh
+SuccessExitCodes=0 1
+Nice=10
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
