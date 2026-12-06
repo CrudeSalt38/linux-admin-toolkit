@@ -1,5 +1,7 @@
 # linux-admin-toolkit
 
+[![CI](https://github.com/CrudeSalt38/linux-admin-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/CrudeSalt38/linux-admin-toolkit/actions/workflows/ci.yml)
+
 Small, dependency-free Bash tools for day-to-day Linux administration, with a test suite and CI.
 
 | File | What it does |
@@ -37,3 +39,24 @@ journalctl -u sysaudit.service -n 20
 
 ## Limitations
 Local backups only (no off-host copy or encryption). `sysaudit.sh` reads Linux `/proc`, so it is not portable to macOS/BSD.
+
+## Proof it works
+- CI (badge above) runs ShellCheck and the test suite on every push.
+- `./test.sh` output (22 checks, fixtures and temp directories only):
+```
+ok   - backup creates a verified archive
+ok   - retention keeps newest 3
+ok   - tampered archive detected
+ok   - user_audit fails on bad fixtures
+ok   - flags extra UID 0
+...
+passed: 22  failed: 0
+```
+- `./sysaudit.sh` on a Linux VM (trimmed). The exit code is 2 here because one mount was above 90%:
+```
+== sysaudit vm 2026-12-06T21:10:01Z ==
+[OK  ] disk / at 30%
+[CRIT] disk /opt/claude-code at 94%
+[OK  ] memory used 4%
+[OK  ] load 0.08 on 2 cores (0.04 per core)
+```
